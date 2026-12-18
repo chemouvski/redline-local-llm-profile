@@ -1,0 +1,84 @@
+{
+  "40K_tandem": {
+    "profile": "40K_tandem_FA_ALL",
+    "tests": [
+      {
+        "name": "T1_Obrero_JS_8K",
+        "pass": false,
+        "ttft_s": 69.39,
+        "total_s": 97.1,
+        "gen_tps": 12.6,
+        "prompt_tps": 133.19,
+        "cache_n": 0,
+        "vram_mib": 6456,
+        "ram_gb": 21.33
+      },
+      {
+        "name": "T2_Jefe_Low_Plan_8K",
+        "pass": true,
+        "ttft_s": 3.55,
+        "total_s": 35.14,
+        "gen_tps": 12.63,
+        "prompt_tps": 70.37,
+        "cache_n": 8980,
+        "vram_mib": 6449,
+        "ram_gb": 21.32
+      },
+      {
+        "name": "T3_Obrero_JSON_8K",
+        "pass": false,
+        "ttft_s": 3.69,
+        "total_s": 21.63,
+        "gen_tps": 13.88,
+        "prompt_tps": 69.77,
+        "cache_n": 8980,
+        "vram_mib": 6452,
+        "ram_gb": 21.28
+      },
+      {
+        "name": "T4_Jefe_Low_RULER_8K",
+        "pass": false,
+        "ttft_s": 66.74,
+        "total_s": 80.36,
+        "gen_tps": 18.28,
+        "prompt_tps": 139.49,
+        "cache_n": 0,
+        "vram_mib": 6446,
+        "ram_gb": 21.27
+      },
+      {
+        "name": "T5_Jefe_Low_AntiAluc_8K",
+        "pass": false,
+        "ttft_s": 64.12,
+        "total_s": 82.45,
+        "gen_tps": 13.58,
+        "prompt_tps": 144.34,
+        "cache_n": 0,
+        "vram_mib": 6448,
+        "ram_gb": 21.07
+      },
+      {
+        "name": "T6_Jefe_High_Bug3D",
+        "pass": false,
+        "ttft_s": 18.19,
+        "total_s": 42.75,
+        "gen_tps": 14.21,
+        "prompt_tps": 122.25,
+        "cache_n": 0,
+        "vram_mib": 6445,
+        "ram_gb": 21.2
+      },
+      {
+        "name": "T7_Jefe_Low_RULER_35K",
+        "pass": false,
+        "ttft_s": 806.11,
+        "total_s": 820.45,
+        "gen_tps": 17.37,
+        "prompt_tps": 44.94,
+        "cache_n": 0,
+        "vram_mib": 6667,
+        "ram_gb": 22.18
+      }
+    ]
+  }
+}

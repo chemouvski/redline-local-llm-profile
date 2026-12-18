@@ -1,0 +1,33 @@
+{
+  "T1_warm": {
+    "ttft_s": 56.4,
+    "wall_s": 71.01,
+    "prompt_n": 7586,
+    "cache_n": 0,
+    "cache_pct": 0.0,
+    "gen_n": 150,
+    "gen_tps": 10.2,
+    "rlen": 22
+  },
+  "T2_jefe_cached": {
+    "ttft_s": 2.66,
+    "wall_s": 10.3,
+    "prompt_n": 270,
+    "cache_n": 7326,
+    "cache_pct": 96.4,
+    "gen_n": 125,
+    "gen_tps": 16.23,
+    "rlen": 29
+  },
+  "T3_obrero_patch_cached": {
+    "ttft_s": 3.71,
+    "wall_s": 6.65,
+    "prompt_n": 340,
+    "cache_n": 7336,
+    "cache_pct": 95.6,
+    "gen_n": 67,
+    "gen_tps": 21.24,
+    "rlen": 0,
+    "patch_ok": true
+  }
+}

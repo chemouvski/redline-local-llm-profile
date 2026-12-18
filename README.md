@@ -81,3 +81,17 @@ Probado y descartado: `LLAMA_MOE_VRAM_FREQ=auto`, `-bs`, `--spec-draft-sampling 
 
 ## 7. Flujo recomendado
 Sesión de trabajo en 6K-12K tokens (índice ligero + 1-3 archivos activos + `ESTADO_NOCTURNO.md` al final). Compactar a 32K-35K.
+
+## 8. Contenido del repo
+- [RESULTADOS.md](RESULTADOS.md): todas las medidas (barridos por contexto 32K/40K/64K/128K, duelo tandem vs llama, inteligencia por turno, duelo de reloj real).
+- `data/`: JSON originales de cada prueba y `opencode_triple.json` (config OpenCode con `apiKey` local ficticia).
+- `scripts/bench/`: scripts Python de cada fase del benchmark. `scripts/launcher/`: `arrancar_optimo.ps1`, `guardar_partida.ps1`, `generar_mapa.js`. `scripts/generar_resultados.py` regenera RESULTADOS.md.
+- No se publica el código de REDLINE: los corpus (`ctx_*.txt`) se generan localmente con `generar_mapa.js` y no se incluyen.
+
+## 9. Glosario rápido
+- **MoE y caché de expertos (`--moe-cache-mib`)**: el modelo tiene muchos "expertos" y usa pocos por token. La VRAM guarda los más usados; el resto se lee de RAM. Más caché en VRAM = más velocidad, hasta topar con el límite de VRAM.
+- **MTP (`draft-mtp`)**: una cabeza pequeña propone varios tokens y el modelo grande los verifica. La "aceptación" es el % de propuestas correctas.
+- **Obrero / Jefe low / Jefe high**: tres roles sobre el mismo servidor. Obrero sin razonar (rápido), Jefe low razona poco (planifica), Jefe high razona a fondo (rescate de bugs).
+- **TTFT**: segundos hasta la primera letra. **cache_n**: tokens del prompt reutilizados de la caché KV (alto = no reprocesa).
+- **K8V4**: KV cache con K en q8_0 y V en q4_0 (máxima eficiencia de memoria).
+- **Warmup en caliente**: la caché de expertos empieza vacía; por eso se miden turnos tras 2 de calentamiento.

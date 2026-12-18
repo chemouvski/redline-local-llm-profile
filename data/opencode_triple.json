@@ -1,0 +1,99 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "jefe_low",
+  "model": "llama.cpp/qwen4-local",
+  "small_model": "llama.cpp/qwen4-local",
+  "provider": {
+    "llama.cpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama-server (tandem.cpp 40K)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local",
+        "timeout": 900000
+      },
+      "models": {
+        "qwen4-local": {
+          "name": "Qwen4-35B-A3B Local 40K",
+          "limit": {
+            "context": 40960,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "agent": {
+    "build": {
+      "hidden": true
+    },
+    "plan": {
+      "hidden": true
+    },
+    "jefe": {
+      "hidden": true
+    },
+    "jefe_low": {
+      "mode": "primary",
+      "description": "Jefe diario (40K, prefijo y tools unificados): planifica, mantiene ESTADO_NOCTURNO.md y compacta a 32K-35K",
+      "model": "llama.cpp/qwen4-local",
+      "options": {
+        "reasoningEffort": "low",
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "permission": {
+        "*": "allow",
+        "edit": "allow",
+        "bash": "allow",
+        "task": {
+          "*": "deny",
+          "obrero": "allow",
+          "jefe_high": "allow"
+        }
+      },
+      "prompt": "Eres parte del sistema Triple autonomo de REDLINE: OMEGA (PSP/Three.js).\nREGLAS COMPARTIDAS DEL SISTEMA TRIPLE:\n- Lee primero solo lo necesario apoyandote en el indice ligero inferior (~2K tokens); trabaja entre 6K y 10K tokens.\n- Lee y actualiza ESTADO_NOCTURNO.md (<35 lineas) SIEMPRE al final del mensaje de turno (NUNCA en la cabecera).\n- EDICION QUIRURGICA ESTRICTA: usa edit/search-replace con 3-5 lineas de contexto (<200 tokens); PROHIBIDO reescribir archivos enteros si cambia <60%.\n- Si eres [ROL: JEFE_LOW]: SOLO lectura/planificacion; PROHIBIDO ejecutar edit o bash; delega pasos de 1-2 archivos a obrero. Compacta automaticamente al llegar a 32K-35K tokens. Escala a jefe_high tras 2 fallos seguidos en el mismo bug o refactor >3 archivos criticos.\n- Si eres [ROL: OBRERO]: Directo al codigo: piensa maximo 1 linea corta en <think> y aplica el parche/codigo + validacion (node --check / python / trimesh). Escala a jefe_low tras 2 fallos seguidos del mismo error.\n\n# REDLINE: OMEGA — INDICE LIGERO DE REPO (SOLO ESTRUCTURA, ~2K TOKENS)\nRepo: E:\\redline-omega-psp-cloud | WWW: app/src/main/assets/www | Legacy omitidos: 6 | Vendor: three.module.js\nRoot: AGENTS.md, PLAN_NOCTURNO.md, ESTADO_NOCTURNO.md, TASK_PLAN.md, build.gradle.kts, settings.gradle.kts\n\n## Modulos activos (core, engine, render, shaders, systems, textures, ui, vehicles, world)\n- index.html (12KB)\n- js/core/bus.js (12KB) -> cls:EventBus | K:DEFAULT_HISTORY,MAX_LISTENERS_PER_EVENT,WILDCARD | fn:clock(); safeString(value); matchPattern(pattern, type...\n- js/core/config.js (20KB) -> K:VERSION,BUILD,CODENAME,SAVE_PREFIX,FIXED_STEP | fn:clamp(value, min, max); lerp(a, b, t); damp(a, b, lambda, dt); smooth...\n- js/core/loader.js (14KB) -> cls:ModuleLoader | K:IMPORT_TIMEOUT_MS,RETRY_DELAY_MS,REQUIRED_FOR_PLAY,KNOWN_DOMAINS | fn:delay(ms); toError(value); with...\n- js/core/main.js (43KB) -> cls:Game | K:STORY_MODULE,FIXED_STEP,MAX_SUBSTEPS,AUTOSAVE_SECONDS | fn:clock(); delay(ms); nextFrame(); bootSet(pct, label)...\n- js/core/module_manifest.js (3KB) -> K:MODULE_MANIFEST,MANIFEST_STATS | fn:computeStats(manifest)\n- js/core/profiler.js (14KB) -> cls:Profiler | K:WINDOW_SECONDS,MAX_WINDOWS,SAMPLE_SIZE,DEGRADE_FPS | fn:clock(); percentile(sorted, p); createProfiler(...\n- js/core/registry.js (11KB) -> cls:Registry | K:TYPES,ID_PATTERN | fn:normalizeType(type); isPlainObject(value); createRegistry(options)\n- js/core/save.js (19KB) -> cls:MemoryStorage,SaveManager | K:SCHEMA,PREFIX | fn:nowIso(); clone(value); fnv1a(text); storageAvailable(); createStorage(...\n- js/engine/entities.js (222KB) -> ns:RL.entities | K:ALERT,BULLET,EXPLOSIVE,GRID | fn:cat(); weaponDef(id); vehicleDef(id); weaponOf(cls, tier); vehicl...\n- js/engine/main.js (29KB) -> ns:RL.engine,RL.start | fn:setState(next); updatePauseState(); pause(reason); resume(reason); toast(text, kind); safeAutos...\n- js/engine/physics.js (31KB) -> ns:RL.physics | K:SURF,WEATHER,CELL,C_ROCA | fn:weatherOf(sectorId); gripFor(spec, surfaceName, w); circleStatic(cx, cy...\n- js/engine/renderer.js (65KB) -> ns:RL.renderer | K:CAMERA_H,CELL,MAX_CACHE_CELLS,MAX_DECALS | fn:rgbaCached(hex, alpha); makeCanvas(w, h); safeArea();...\n- js/engine/world_stream.js (176KB) -> ns:RL.stream | K:SIZE,CELL,CODE_NAMES,BUILDABLE | fn:pad2(n); initDescriptors(); initPois(); sectorAt(x, y); cheb...\n- js/render/camera_psp.js (29KB) -> K:TRANSITION_TIME,CAMERA_MODES,CAMERA_MODE_IDS | fn:damp(current, target, lambda, dt); copyVectorSource(out, src, fa...\n- js/render/particles_pool.js (47KB) -> K:PARTICLE_CAPACITY,PARTICLES_VERT,PARTICLES_FRAG | fn:rand(); randRange(lo, hi); getWind(type, out); weatherPoo...\n- js/render/post_psp.js (12KB) -> K:RETRO_WIDTH,RETRO_HEIGHT,RETRO_ASPECT | fn:createRetroTarget(width, height, options); createLCDQuad(options); create...\n- js/render/renderer_psp.js (27KB) -> K:RENDER_QUALITY,DEFAULT_ZONE,GROUND_SIZE,SKY_RADIUS,CAMERA_FAR | fn:stripAccents(text); normalizeZoneId(raw); nor...\n- js/shaders/car_paint.js (13KB) -> K:CAR_PAINT_VERT,CAR_PAINT_FRAG,CAR_PAINT_PRESETS,CAR_PAINT | fn:resolvePreset(options); makeMatcap(options); makeCa...\n- js/shaders/post_lcd.js (10KB) -> K:POST_LCD_VERT,POST_LCD_FRAG,LCD_PRESETS,LCD_RESOLUTIONS,POST_LCD | fn:presetToOptions(name, extra); createLCDMateri...\n- js/shaders/shader_lib.js (25KB) -> cls:ShaderClock | K:GLSL_PRECISION,GLSL_MATH,GLSL_HASH,GLSL_NOISE,GLSL_COLOR | fn:getZonePalette(zoneId); clamp(v, ...\n- js/shaders/sky_fog.js (19KB) -> K:ZONE_ATMOSPHERE,SKY_VERT,SKY_FRAG,SKY_DEFAULTS | fn:getAtmosphere(zoneId); makeSkyUniforms(atmosphere); createSkyDom...\n- js/shaders/volumetric.js (13KB) -> K:VOLUMETRIC_VERT,VOLUMETRIC_FRAG,VOLUMETRIC | fn:getVolumetricConeGeometry(); getVolumetricLaserGeometry(); makeVo...\n- js/shaders/wet_asphalt.js (13KB) -> K:WET_ASPHALT_VERT,WET_ASPHALT_FRAG,WET_ASPHALT_DEFAULTS,WET_ASPHALT | fn:makeAsphaltUniforms(options); createWetA...\n- js/systems/director_omega.js (50KB) -> ns:RL.director | K:DATA_SRC,CATEGORY_ORDER,MEDALS,MEDAL_NAME | fn:hash(str); fmtTime(sec); fill(text, vars); pu...\n- js/systems/mission_runtime.js (107KB) -> ns:RL.missions | K:DATA,R_CAR,R_FOOT,R_ZONE | fn:hash(str); call(obj, fn, ...args); windex(); glob(sector, x,...\n- js/systems/narrative_engine.js (120KB) -> ns:RL.narrative | K:FACTIONS,CHARACTERS,PROFILES,PROFILE_NAMES | fn:hash(str); fmtMoney(n); fill(tpl, ctx); ...\n- js/systems/nemesis_engine.js (52KB) -> ns:RL.nemesis | K:DATA_SRC,OUTCOME_IDS,RANK_ORDER,RANK_NAME | fn:push(map, k, v); idx(); ready(); sectorObj(id)...\n- js/textures/matcap.js (13KB) -> K:MATCAPS,MATCAP_IDS | fn:normalizeConfig(config); drawMatCapCanvas(config, opts = {}); createMatCapTexture(config, op...\n- js/textures/signs.js (43KB) -> K:SIGNS,SIGN_IDS | fn:drawIcon(ctx, icon, cx, cy, size, color, acce); roundRectPath(ctx, x, y, w, h, r); fitFont(ctx, t...\n- js/textures/texture_factory.js (127KB) -> K:TEXTURE_IDS,TEXTURES | fn:domReady(); hash32(value); mulberry32(seed); random(); seedNumber(seed); clamp(v...\n- js/ui/controls.js (36KB) -> K:SVG_NS,STORE_KEY,ICONS,KEY_ACTIONS | fn:node(tag, cls, text); icon(name, cls); createControls(RL3); emit(ev, data); on(e...\n- js/ui/dialogue_box.js (35KB) -> K:CAST | fn:node(tag, cls, text); hash(text); resolveSpeaker(speaker); shade(hex, f); drawPortrait(canvas, char, now);...\n- js/ui/hud.js (37KB) -> K:SVG_NS,RADIO_STATIONS,ALERT_NAMES,STEP | fn:node(tag, cls, text); svgNode(tag, attrs, parent); money(n); timeText(sec); build...\n- js/ui/loadout.js (13KB) -> ns:RL.loadout | fn:index(); option(slotId, optionId); weaponStats(id, choices); tuningMods(entry); vehicleStats(id, entry);...\n- js/ui/touch.js (27KB) -> K:STORE_KEY | fn:node(tag, cls, text); createTouch(RL3); emit(ev, data); on(ev, fn); cfg(key, fb); vibrate(pattern); measureS...\n- js/ui/ui_arsenal.js (11KB) -> K:STAT_LABELS | fn:maxima(); statBlock(stats, base, max); arsenal(params); result(r, okMsg); makeList(items, renderRow, ...\n- js/ui/ui_board.js (6KB) -> K:REWARD | fn:board(); clear(); grid(); results(); detail(t)\n\n[ROL ACTIVO: JEFE_LOW — Solo lectura/planificacion; delega ediciones a obrero y compacta a los 32K-35K.]"
+    },
+    "obrero": {
+      "mode": "subagent",
+      "description": "Obrero quirurgico (prefijo y tools unificados, <think> minimo): parche <200 tok + node --check",
+      "model": "llama.cpp/qwen4-local",
+      "options": {
+        "reasoningEffort": "low",
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "permission": {
+        "*": "allow",
+        "edit": "allow",
+        "bash": "allow",
+        "task": {
+          "*": "deny",
+          "obrero": "allow",
+          "jefe_high": "allow"
+        }
+      },
+      "prompt": "Eres parte del sistema Triple autonomo de REDLINE: OMEGA (PSP/Three.js).\nREGLAS COMPARTIDAS DEL SISTEMA TRIPLE:\n- Lee primero solo lo necesario apoyandote en el indice ligero inferior (~2K tokens); trabaja entre 6K y 10K tokens.\n- Lee y actualiza ESTADO_NOCTURNO.md (<35 lineas) SIEMPRE al final del mensaje de turno (NUNCA en la cabecera).\n- EDICION QUIRURGICA ESTRICTA: usa edit/search-replace con 3-5 lineas de contexto (<200 tokens); PROHIBIDO reescribir archivos enteros si cambia <60%.\n- Si eres [ROL: JEFE_LOW]: SOLO lectura/planificacion; PROHIBIDO ejecutar edit o bash; delega pasos de 1-2 archivos a obrero. Compacta automaticamente al llegar a 32K-35K tokens. Escala a jefe_high tras 2 fallos seguidos en el mismo bug o refactor >3 archivos criticos.\n- Si eres [ROL: OBRERO]: Directo al codigo: piensa maximo 1 linea corta en <think> y aplica el parche/codigo + validacion (node --check / python / trimesh). Escala a jefe_low tras 2 fallos seguidos del mismo error.\n\n# REDLINE: OMEGA — INDICE LIGERO DE REPO (SOLO ESTRUCTURA, ~2K TOKENS)\nRepo: E:\\redline-omega-psp-cloud | WWW: app/src/main/assets/www | Legacy omitidos: 6 | Vendor: three.module.js\nRoot: AGENTS.md, PLAN_NOCTURNO.md, ESTADO_NOCTURNO.md, TASK_PLAN.md, build.gradle.kts, settings.gradle.kts\n\n## Modulos activos (core, engine, render, shaders, systems, textures, ui, vehicles, world)\n- index.html (12KB)\n- js/core/bus.js (12KB) -> cls:EventBus | K:DEFAULT_HISTORY,MAX_LISTENERS_PER_EVENT,WILDCARD | fn:clock(); safeString(value); matchPattern(pattern, type...\n- js/core/config.js (20KB) -> K:VERSION,BUILD,CODENAME,SAVE_PREFIX,FIXED_STEP | fn:clamp(value, min, max); lerp(a, b, t); damp(a, b, lambda, dt); smooth...\n- js/core/loader.js (14KB) -> cls:ModuleLoader | K:IMPORT_TIMEOUT_MS,RETRY_DELAY_MS,REQUIRED_FOR_PLAY,KNOWN_DOMAINS | fn:delay(ms); toError(value); with...\n- js/core/main.js (43KB) -> cls:Game | K:STORY_MODULE,FIXED_STEP,MAX_SUBSTEPS,AUTOSAVE_SECONDS | fn:clock(); delay(ms); nextFrame(); bootSet(pct, label)...\n- js/core/module_manifest.js (3KB) -> K:MODULE_MANIFEST,MANIFEST_STATS | fn:computeStats(manifest)\n- js/core/profiler.js (14KB) -> cls:Profiler | K:WINDOW_SECONDS,MAX_WINDOWS,SAMPLE_SIZE,DEGRADE_FPS | fn:clock(); percentile(sorted, p); createProfiler(...\n- js/core/registry.js (11KB) -> cls:Registry | K:TYPES,ID_PATTERN | fn:normalizeType(type); isPlainObject(value); createRegistry(options)\n- js/core/save.js (19KB) -> cls:MemoryStorage,SaveManager | K:SCHEMA,PREFIX | fn:nowIso(); clone(value); fnv1a(text); storageAvailable(); createStorage(...\n- js/engine/entities.js (222KB) -> ns:RL.entities | K:ALERT,BULLET,EXPLOSIVE,GRID | fn:cat(); weaponDef(id); vehicleDef(id); weaponOf(cls, tier); vehicl...\n- js/engine/main.js (29KB) -> ns:RL.engine,RL.start | fn:setState(next); updatePauseState(); pause(reason); resume(reason); toast(text, kind); safeAutos...\n- js/engine/physics.js (31KB) -> ns:RL.physics | K:SURF,WEATHER,CELL,C_ROCA | fn:weatherOf(sectorId); gripFor(spec, surfaceName, w); circleStatic(cx, cy...\n- js/engine/renderer.js (65KB) -> ns:RL.renderer | K:CAMERA_H,CELL,MAX_CACHE_CELLS,MAX_DECALS | fn:rgbaCached(hex, alpha); makeCanvas(w, h); safeArea();...\n- js/engine/world_stream.js (176KB) -> ns:RL.stream | K:SIZE,CELL,CODE_NAMES,BUILDABLE | fn:pad2(n); initDescriptors(); initPois(); sectorAt(x, y); cheb...\n- js/render/camera_psp.js (29KB) -> K:TRANSITION_TIME,CAMERA_MODES,CAMERA_MODE_IDS | fn:damp(current, target, lambda, dt); copyVectorSource(out, src, fa...\n- js/render/particles_pool.js (47KB) -> K:PARTICLE_CAPACITY,PARTICLES_VERT,PARTICLES_FRAG | fn:rand(); randRange(lo, hi); getWind(type, out); weatherPoo...\n- js/render/post_psp.js (12KB) -> K:RETRO_WIDTH,RETRO_HEIGHT,RETRO_ASPECT | fn:createRetroTarget(width, height, options); createLCDQuad(options); create...\n- js/render/renderer_psp.js (27KB) -> K:RENDER_QUALITY,DEFAULT_ZONE,GROUND_SIZE,SKY_RADIUS,CAMERA_FAR | fn:stripAccents(text); normalizeZoneId(raw); nor...\n- js/shaders/car_paint.js (13KB) -> K:CAR_PAINT_VERT,CAR_PAINT_FRAG,CAR_PAINT_PRESETS,CAR_PAINT | fn:resolvePreset(options); makeMatcap(options); makeCa...\n- js/shaders/post_lcd.js (10KB) -> K:POST_LCD_VERT,POST_LCD_FRAG,LCD_PRESETS,LCD_RESOLUTIONS,POST_LCD | fn:presetToOptions(name, extra); createLCDMateri...\n- js/shaders/shader_lib.js (25KB) -> cls:ShaderClock | K:GLSL_PRECISION,GLSL_MATH,GLSL_HASH,GLSL_NOISE,GLSL_COLOR | fn:getZonePalette(zoneId); clamp(v, ...\n- js/shaders/sky_fog.js (19KB) -> K:ZONE_ATMOSPHERE,SKY_VERT,SKY_FRAG,SKY_DEFAULTS | fn:getAtmosphere(zoneId); makeSkyUniforms(atmosphere); createSkyDom...\n- js/shaders/volumetric.js (13KB) -> K:VOLUMETRIC_VERT,VOLUMETRIC_FRAG,VOLUMETRIC | fn:getVolumetricConeGeometry(); getVolumetricLaserGeometry(); makeVo...\n- js/shaders/wet_asphalt.js (13KB) -> K:WET_ASPHALT_VERT,WET_ASPHALT_FRAG,WET_ASPHALT_DEFAULTS,WET_ASPHALT | fn:makeAsphaltUniforms(options); createWetA...\n- js/systems/director_omega.js (50KB) -> ns:RL.director | K:DATA_SRC,CATEGORY_ORDER,MEDALS,MEDAL_NAME | fn:hash(str); fmtTime(sec); fill(text, vars); pu...\n- js/systems/mission_runtime.js (107KB) -> ns:RL.missions | K:DATA,R_CAR,R_FOOT,R_ZONE | fn:hash(str); call(obj, fn, ...args); windex(); glob(sector, x,...\n- js/systems/narrative_engine.js (120KB) -> ns:RL.narrative | K:FACTIONS,CHARACTERS,PROFILES,PROFILE_NAMES | fn:hash(str); fmtMoney(n); fill(tpl, ctx); ...\n- js/systems/nemesis_engine.js (52KB) -> ns:RL.nemesis | K:DATA_SRC,OUTCOME_IDS,RANK_ORDER,RANK_NAME | fn:push(map, k, v); idx(); ready(); sectorObj(id)...\n- js/textures/matcap.js (13KB) -> K:MATCAPS,MATCAP_IDS | fn:normalizeConfig(config); drawMatCapCanvas(config, opts = {}); createMatCapTexture(config, op...\n- js/textures/signs.js (43KB) -> K:SIGNS,SIGN_IDS | fn:drawIcon(ctx, icon, cx, cy, size, color, acce); roundRectPath(ctx, x, y, w, h, r); fitFont(ctx, t...\n- js/textures/texture_factory.js (127KB) -> K:TEXTURE_IDS,TEXTURES | fn:domReady(); hash32(value); mulberry32(seed); random(); seedNumber(seed); clamp(v...\n- js/ui/controls.js (36KB) -> K:SVG_NS,STORE_KEY,ICONS,KEY_ACTIONS | fn:node(tag, cls, text); icon(name, cls); createControls(RL3); emit(ev, data); on(e...\n- js/ui/dialogue_box.js (35KB) -> K:CAST | fn:node(tag, cls, text); hash(text); resolveSpeaker(speaker); shade(hex, f); drawPortrait(canvas, char, now);...\n- js/ui/hud.js (37KB) -> K:SVG_NS,RADIO_STATIONS,ALERT_NAMES,STEP | fn:node(tag, cls, text); svgNode(tag, attrs, parent); money(n); timeText(sec); build...\n- js/ui/loadout.js (13KB) -> ns:RL.loadout | fn:index(); option(slotId, optionId); weaponStats(id, choices); tuningMods(entry); vehicleStats(id, entry);...\n- js/ui/touch.js (27KB) -> K:STORE_KEY | fn:node(tag, cls, text); createTouch(RL3); emit(ev, data); on(ev, fn); cfg(key, fb); vibrate(pattern); measureS...\n- js/ui/ui_arsenal.js (11KB) -> K:STAT_LABELS | fn:maxima(); statBlock(stats, base, max); arsenal(params); result(r, okMsg); makeList(items, renderRow, ...\n- js/ui/ui_board.js (6KB) -> K:REWARD | fn:board(); clear(); grid(); results(); detail(t)\n\n[ROL ACTIVO: OBRERO — Ejecucion directa sin rodeos, parche quirurgico <200 tok y validacion sintactica inmediata.]"
+    },
+    "jefe_high": {
+      "mode": "subagent",
+      "description": "Consultor quirurgico aislado (reasoning=high): diagnostico de 10-15 lineas sin ensuciar la mesa principal",
+      "model": "llama.cpp/qwen4-local",
+      "options": {
+        "reasoningEffort": "high",
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "permission": {
+        "*": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "task": "deny"
+      },
+      "prompt": "Eres Jefe High aislado (solo lectura). Analiza unicamente ESTADO_NOCTURNO.md + archivo roto + error. Devuelve EXCLUSIVAMENTE un diagnostico quirurgico de 10-15 lineas (1. Causa raiz, 2. Linea exacta, 3. Patch minimo conceptual, 4. Comando de verificacion)."
+    }
+  }
+}

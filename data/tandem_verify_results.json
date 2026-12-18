@@ -1,0 +1,42 @@
+{
+  "D_128k_mtp_m950_n3": {
+    "w1_gen": 11.91,
+    "w1_prompt": 127.03,
+    "w2_gen": 13.45,
+    "hot_gen_tps": 14.69,
+    "hot_prompt_tps": 96.32,
+    "vram_used_mib": 7072,
+    "vram_free_mib": 996,
+    "ram_gb": 22.19,
+    "mtp_log": "3.18.595.797 I slot print_timing: id  0 | task 178 | draft acceptance = 0.81388 (  258 accepted /   317 generated), mean len =  2.93"
+  },
+  "tandem_64k_45k": {
+    "ruler_45k": {
+      "wall_s": 862.6,
+      "gen_tps": 15.67,
+      "prompt_tps": 51.18,
+      "gen_n": 164,
+      "prompt_n": 43615,
+      "cache_n": 0,
+      "vram_used_mib": 7364,
+      "vram_free_mib": 704,
+      "ram_gb": 22.53,
+      "ruler_pass": true,
+      "mtp_log": "14.28.060.012 I slot print_timing: id  0 | task 0 | draft acceptance = 0.96667 (  116 accepted /   120 generated), mean len =  3.58"
+    },
+    "code_45k": {
+      "wall_s": 483.03,
+      "gen_tps": 13.15,
+      "prompt_tps": 105.15,
+      "gen_n": 900,
+      "prompt_n": 43599,
+      "cache_n": 0,
+      "vram_used_mib": 7386,
+      "vram_free_mib": 682,
+      "ram_gb": 22.57,
+      "node_check": false,
+      "err": "C:\\Users\\josem\\AppData\\Local\\Temp\\tmpw668mwzr.mjs:55\n    reason\n          \n\nSyntaxError: Unexpected end of input\n    at checkSyntax (node:internal/main/check_sy",
+      "mtp_log": "22.32.268.931 I slot print_timing: id  0 | task 72 | draft acceptance = 0.87231 (  526 accepted /   603 generated), mean len =  3.02"
+    }
+  }
+}
